@@ -52,3 +52,9 @@ test1.out
 *.xcscmblueprint
 *.xcscheme
 !apple/macosx/**/xcshareddata/xcschemes/*.xcscheme
+
+node_modules/
+dist/
+.vite/
+.dev-server.pid
+.dev-server.log
