@@ -308,97 +308,84 @@ button {
 
 .hero__layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.14fr) minmax(300px, 0.86fr);
-  gap: 2rem;
-  align-items: stretch;
-}
-
-.hero__content,
-.hero__panel {
-  position: relative;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "content qualities"
+    "actions qualities";
+  gap: 1.65rem clamp(2rem, 5vw, 4.5rem);
+  padding: clamp(1.75rem, 3.6vw, 3.2rem);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
+  background:
+    radial-gradient(ellipse at top left, rgba(25, 104, 255, 0.13), transparent 60%),
+    linear-gradient(145deg, #111f33, #0b1422 78%);
   box-shadow: var(--shadow);
 }
 
 .hero__content {
-  padding: clamp(1.9rem, 4vw, 3.35rem);
-  background:
-    linear-gradient(160deg, rgba(15, 25, 39, 0.94), rgba(11, 20, 34, 0.9)),
-    radial-gradient(circle at top, rgba(25, 104, 255, 0.16), transparent 55%);
-}
-
-.hero__content::after {
-  content: "";
-  position: absolute;
-  inset: 1rem;
-  border: 1px solid rgba(112, 143, 188, 0.08);
-  border-radius: calc(var(--radius-lg) - 0.8rem);
-  pointer-events: none;
+  grid-area: content;
+  align-self: end;
 }
 
 .hero__title {
-  max-width: 10.5ch;
   margin: 0;
   font-family: "Metropolis", sans-serif;
-  font-size: clamp(2.5rem, 4.5vw, 4.3rem);
+  font-size: clamp(2.25rem, 4.3vw, 3.9rem);
   font-weight: 600;
-  line-height: 0.9;
-  letter-spacing: -0.06em;
+  line-height: 1.03;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.hero__title span {
+  color: #aecbff;
 }
 
 .hero__copy {
-  max-width: 35rem;
+  max-width: 32rem;
   margin: 1.1rem 0 0;
   color: #cad6e8;
   font-size: clamp(1rem, 1.35vw, 1.12rem);
 }
 
 .hero__actions {
+  grid-area: actions;
+  align-self: start;
   display: flex;
   flex-wrap: wrap;
   gap: 0.9rem;
-  margin-top: 1.45rem;
 }
 
-.hero__proof {
-  margin-top: 1.15rem;
-  color: #e4eeff;
+.hero__qualities {
+  grid-area: qualities;
+  margin: 0;
+  padding-inline-start: clamp(1.5rem, 3vw, 2.75rem);
+  border-inline-start: 1px solid var(--line-strong);
+  scroll-margin-top: 6rem;
+}
+
+.hero__qualities > div + div {
+  margin-top: 0.7rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line);
+}
+
+.hero__qualities dt {
   font-family: "Metropolis", sans-serif;
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
 }
 
-.hero__panel {
-  display: grid;
-  gap: 0.8rem;
-  padding: 1rem;
-  background:
-    linear-gradient(180deg, rgba(18, 29, 48, 0.92), rgba(8, 14, 24, 0.96));
+.hero__qualities dd {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.45;
 }
 
-.hero__panel-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.metric-card,
-.signal-card {
-  border: 1px solid rgba(112, 143, 188, 0.16);
-  border-radius: var(--radius-md);
-  background: rgba(9, 16, 28, 0.72);
-}
-
-.metric-card {
-  grid-column: 1 / -1;
-  padding: 0.9rem 1rem;
-}
-
-.metric-card__label,
-.signal-card__label {
+.metric-card__label {
   color: #8fb6ff;
   font-family: "Metropolis", sans-serif;
   font-size: 0.76rem;
@@ -407,38 +394,10 @@ button {
   text-transform: uppercase;
 }
 
-.metric-card__value {
-  margin-top: 0.55rem;
-  font-family: "Metropolis", sans-serif;
-  font-size: clamp(1.55rem, 3vw, 2.2rem);
-  font-weight: 600;
-  line-height: 0.98;
-  letter-spacing: -0.06em;
-  max-width: 12ch;
-}
-
-.metric-card__copy,
-.signal-card__copy {
+.metric-card__copy {
   margin-top: 0.55rem;
   color: var(--muted);
   font-size: 0.92rem;
-}
-
-.signal-card {
-  padding: 1rem;
-}
-
-.signal-card h2,
-.signal-card p {
-  margin: 0;
-}
-
-.signal-card h2 {
-  margin-top: 0.45rem;
-  font-family: "Metropolis", sans-serif;
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.15;
 }
 
 .section {
@@ -535,43 +494,6 @@ button {
 }
 
 .card p {
-  margin: 0.75rem 0 0;
-  color: var(--muted);
-}
-
-.proof-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: 1.65rem;
-}
-
-.proof-card {
-  position: relative;
-  overflow: hidden;
-  padding: 1.35rem;
-  border: 1px solid rgba(112, 143, 188, 0.16);
-  border-radius: var(--radius-md);
-  background:
-    linear-gradient(180deg, rgba(19, 30, 47, 0.9), rgba(10, 16, 27, 0.9));
-}
-
-.proof-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(123, 168, 255, 0.75), rgba(123, 168, 255, 0));
-}
-
-.proof-card__title {
-  font-family: "Metropolis", sans-serif;
-  font-size: 1.05rem;
-  font-weight: 600;
-}
-
-.proof-card p {
   margin: 0.75rem 0 0;
   color: var(--muted);
 }
@@ -991,17 +913,11 @@ button {
     padding: clamp(1.25rem, 2.8vw, 1.7rem);
   }
 
-  .hero__layout,
   .section-grid--two,
   .cred-strip,
   .cta-panel,
-  .proof-grid,
   .split-panel {
     grid-template-columns: 1fr;
-  }
-
-  .proof-grid {
-    gap: 0.9rem;
   }
 
   .cred-strip__badge {
@@ -1057,30 +973,37 @@ button {
 
   .field-grid--two,
   .card-grid,
-  .hero__panel-grid,
   .card-grid--three,
   .cta-detail-list {
     grid-template-columns: 1fr;
   }
 
   .hero {
-    padding: 1.75rem 0 1rem;
+    padding: 1rem 0;
   }
 
-  .hero__content,
-  .hero__panel,
+  .hero__layout,
   .page-hero__panel,
   .section__panel,
   .site-footer__panel {
     border-radius: 1.4rem;
   }
 
-  .hero__content {
-    padding: 1.45rem;
+  .hero__layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "content" "qualities" "actions";
+    gap: 1.25rem;
+    padding: clamp(1.15rem, 4vw, 1.8rem);
   }
 
-  .hero__panel {
-    padding: 0.85rem;
+  .hero__qualities {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+
+  .hero__qualities > div + div {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
   }
 
   .page-hero {
@@ -1094,9 +1017,7 @@ button {
   }
 
   .hero__title {
-    max-width: 11ch;
-    font-size: clamp(2.2rem, 12vw, 3.25rem);
-    line-height: 0.93;
+    font-size: clamp(2rem, 7.8vw, 3rem);
   }
 
   .page-hero__title {
@@ -1118,11 +1039,6 @@ button {
   .page-hero__copy,
   .section-copy {
     line-height: 1.62;
-  }
-
-  .hero__proof {
-    font-size: 0.76rem;
-    line-height: 1.5;
   }
 
   .button {
@@ -1152,14 +1068,12 @@ button {
     gap: 0.8rem;
   }
 
-  .card-grid,
-  .proof-grid {
+  .card-grid {
     gap: 0.75rem;
     margin-top: 1.2rem;
   }
 
   .card,
-  .proof-card,
   .feature-list__item,
   .form-preview__box,
   .stat-stack__item,
