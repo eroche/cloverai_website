@@ -1,0 +1,3 @@
+Use this silent, 7.65-second clip at the top of the CLOVER homepage to show visitors how they can follow a translation from the input words through each rule to the finished French text. [Watch the video (1080p MP4)](Package-Delivery-six-digit-clock.mp4)
+
+HyperCertMovies replays two examples three times. As each English phrase is highlighted, the graph shows how CLOVER groups the words and connects them to their French counterparts. When the last rule finishes, “Your package” appears in Output as “Votre colis”, and “Your package has been delivered” as “Votre colis a été expédié”. The six-digit clock at the top shows simulated processing time.

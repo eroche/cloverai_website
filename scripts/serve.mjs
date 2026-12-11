@@ -24,6 +24,7 @@ const mimeTypes = {
   ".js": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".mjs": "text/javascript; charset=utf-8",
+  ".mp4": "video/mp4",
   ".png": "image/png",
   ".svg": "image/svg+xml; charset=utf-8",
   ".txt": "text/plain; charset=utf-8",
@@ -45,10 +46,37 @@ const server = createServer(async (request, response) => {
   }
 
   const extension = path.extname(target);
-  response.writeHead(200, {
-    "Content-Type": mimeTypes[extension] || "application/octet-stream",
-  });
-  createReadStream(target).pipe(response);
+  const headers = { "Content-Type": mimeTypes[extension] || "application/octet-stream" };
+  let range;
+
+  if (extension === ".mp4") {
+    const { size } = await stat(target);
+    headers["Accept-Ranges"] = "bytes";
+    headers["Content-Length"] = size;
+
+    // Video players request individual byte ranges to load metadata and seek.
+    const match = /^bytes=(\d*)-(\d*)$/i.exec(request.headers.range || "");
+    if (request.method === "GET" && match && (match[1] || match[2])) {
+      const [, first, last] = match;
+      const start = first ? Number(first) : Math.max(0, size - Number(last));
+      const end = first && last ? Math.min(Number(last), size - 1) : size - 1;
+      if (start > end) {
+        response.writeHead(416, { "Content-Range": `bytes */${size}`, "Content-Length": 0 });
+        response.end();
+        return;
+      }
+      range = { start, end };
+      headers["Content-Range"] = `bytes ${start}-${end}/${size}`;
+      headers["Content-Length"] = end - start + 1;
+    }
+  }
+
+  response.writeHead(range ? 206 : 200, headers);
+  if (request.method === "HEAD") {
+    response.end();
+    return;
+  }
+  createReadStream(target, range).pipe(response);
 });
 
 server.listen(port, host, () => {

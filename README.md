@@ -45,6 +45,7 @@ Default local addresses:
 Current site entry points:
 
 - `index.html`
+- `homepage-draft.html` — homepage draft with the published Clover.AI design and the Package Delivery video
 - `technology/index.html`
 - `contact/index.html`
 
