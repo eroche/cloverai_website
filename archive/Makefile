@@ -7,9 +7,15 @@ SHELL := /bin/sh
 
 HOST := 127.0.0.1
 DEV_PORT := 4173
+SERVE_COMMAND ?= npm run serve
 PREVIEW_PORT := 4174
 PID_FILE := .dev-server.pid
 LOG_FILE := .dev-server.log
+
+# A separate terminal can sometimes inspect the listener but cannot signal it.
+server_running = [ -s "$(PID_FILE)" ] && { \
+	kill -0 "$$(cat "$(PID_FILE)")" 2>/dev/null || \
+	lsof -a -p "$$(cat "$(PID_FILE)")" -iTCP:$(DEV_PORT) -sTCP:LISTEN -t >/dev/null 2>&1; }
 
 .PHONY: install start stop status build preview
 
@@ -18,14 +24,14 @@ install:
 
 start:
 	@set -e; \
-	if [ -f "$(PID_FILE)" ] && kill -0 "$$(cat "$(PID_FILE)")" 2>/dev/null; then \
+	if $(server_running); then \
 		echo "Dev server already running at http://$(HOST):$(DEV_PORT) (pid $$(cat "$(PID_FILE)"))"; \
 	else \
 		rm -f "$(PID_FILE)"; \
-		nohup sh -c 'exec npm run serve' > "$(LOG_FILE)" 2>&1 < /dev/null & \
+		nohup sh -c 'exec $(SERVE_COMMAND)' > "$(LOG_FILE)" 2>&1 < /dev/null & \
 		echo $$! > "$(PID_FILE)"; \
 		sleep 2; \
-		if [ -f "$(PID_FILE)" ] && kill -0 "$$(cat "$(PID_FILE)")" 2>/dev/null; then \
+		if $(server_running); then \
 			echo "Dev server started at http://$(HOST):$(DEV_PORT)"; \
 			echo "Log: $(LOG_FILE)"; \
 		else \
@@ -36,9 +42,9 @@ start:
 	fi
 
 stop:
-	@if [ -f "$(PID_FILE)" ]; then \
+	@set -e; if [ -f "$(PID_FILE)" ]; then \
 		PID="$$(cat "$(PID_FILE)")"; \
-		if kill -0 "$$PID" 2>/dev/null; then \
+		if $(server_running); then \
 			kill "$$PID"; \
 			rm -f "$(PID_FILE)"; \
 			echo "Dev server stopped"; \
@@ -51,7 +57,7 @@ stop:
 	fi
 
 status:
-	@if [ -f "$(PID_FILE)" ] && kill -0 "$$(cat "$(PID_FILE)")" 2>/dev/null; then \
+	@if $(server_running); then \
 		echo "Dev server running at http://$(HOST):$(DEV_PORT) (pid $$(cat "$(PID_FILE)"))"; \
 	else \
 		echo "Dev server not running"; \

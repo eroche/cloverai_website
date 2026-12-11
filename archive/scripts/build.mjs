@@ -9,7 +9,6 @@ const distDir = path.join(projectRoot, "dist");
 
 const pathsToCopy = [
   "index.html",
-  "homepage-draft.html",
   "contact",
   "technology",
   "assets",

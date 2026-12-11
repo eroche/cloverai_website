@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This repository contains the refreshed Clover.AI website build.
+This archive holds the earlier three-page Clover.AI website. The current homepage is in [static/index.html](../static/index.html).
 
 The site is intentionally being kept mostly static. Local development and build
 use small Node scripts rather than a framework app or bundler-heavy setup.
@@ -20,7 +20,7 @@ material only.
 
 ## Local Workflow
 
-From `cloverai_website`:
+Run these commands from `archive/`.
 
 - First-time setup:
   - `npm install`
@@ -45,7 +45,6 @@ Default local addresses:
 Current site entry points:
 
 - `index.html`
-- `homepage-draft.html` — homepage draft with the published Clover.AI design and the Package Delivery video
 - `technology/index.html`
 - `contact/index.html`
 
